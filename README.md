@@ -233,4 +233,4 @@ Siehe `CHANGELOG.md`.
 
 ## Lizenz
 
-MIT, siehe `LICENSE`.
+GPL-3.0, siehe `LICENSE`.
