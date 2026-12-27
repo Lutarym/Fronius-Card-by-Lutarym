@@ -183,7 +183,7 @@ Als bekannt gilt ein Chip-Platz, wenn er einen Namen oder geladene Energie hat. 
 
 ## Bekannte Grenzen
 
-- **Fahrzeugfotos:** Die Fotos stammen aus deinen Bilddateien. Die Bildrechte liegen beim Hersteller bzw. Anbieter. Für ein öffentliches GitHub-Repository vorher klären oder die Fotos entfernen. Auf dem BYD-Foto ist ein Kennzeichen mit dem Schriftzug „FINN“ zu sehen.
+- **Fahrzeugfotos:** Die Fotos stammen vom Autor des Projekts.
 - **Fahrzeug-Status:** Das Abzeichen „Wartet auf PV-Überschuss“ ist abgeleitet (Fahrzeug angesteckt und Modus Eco). Die Integration meldet dafür keinen eigenen Status.
 
 - **Grafik:** Die Gehäuse sind nach den Fotos von Fronius nachgezeichnet, nicht vermessen. Abweichungen im Detail sind möglich.
