@@ -1,5 +1,7 @@
 # Fronius-Card-by-Lutarym
 
+![Fronius Wattpilot Karte](docs/b91c9479-f1f4-498b-8d70-f5df855d02ab.png)
+
 Lovelace-Karte für den Fronius Wattpilot. Sie zeigt das Gehäuse mit animiertem LED-Ring. Zusatzinformationen wie Status, Werte, RFID-Chip und Regler sind im Editor zuschaltbar.
 
 **Version: 1.5.0** (steht im Editor unter dem Feld „Name“)
