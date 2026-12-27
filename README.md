@@ -185,7 +185,7 @@ Als bekannt gilt ein Chip-Platz, wenn er einen Namen oder geladene Energie hat. 
 
 ## Bekannte Grenzen
 
-- **Fahrzeugfotos:** Die Fotos stammen vom Autor des Projekts.
+- **Fahrzeugfotos:** Die Karte enthält derzeit keine Fahrzeugfotos. Angezeigt wird das Symbol. Eigene Fotos lassen sich über `chip_1_image` bis `chip_10_image` oder für das Feld `vehicle` nachtragen (Platzhalter, bis eigene Bilder vorliegen).
 - **Fahrzeug-Status:** Das Abzeichen „Wartet auf PV-Überschuss“ ist abgeleitet (Fahrzeug angesteckt und Modus Eco). Die Integration meldet dafür keinen eigenen Status.
 
 - **Grafik:** Die Gehäuse sind nach den Fotos von Fronius nachgezeichnet, nicht vermessen. Abweichungen im Detail sind möglich.
