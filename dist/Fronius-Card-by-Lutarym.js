@@ -4,6 +4,157 @@
  * Version: 1.5.0
  * Lizenz: MIT
  */
+// ---------- Sprachen ----------
+// Die deutschen Texte stehen im Code und sind zugleich die Schlüssel in TEXTS.
+// Reihenfolge der Übersetzungen: Englisch, Französisch, Japanisch.
+// Maßgeblich ist die Sprache in Home Assistant, für alle übrigen gilt Englisch.
+const TEXT_LANGS = ['en', 'fr', 'ja'];
+const TEXTS = {
+  'Go / Home (weiß)': ['Go / Home (white)', 'Go / Home (blanc)', 'Go / Home(白)'],
+  'Flex Home (hell)': ['Flex Home (light)', 'Flex Home (clair)', 'Flex Home(ライト)'],
+  'Flex Pro (anthrazit)': ['Flex Pro (anthracite)', 'Flex Pro (anthracite)', 'Flex Pro(アンスラサイト)'],
+  'Unbekannt oder Fehler': ['Unknown or error', 'Inconnu ou erreur', '不明またはエラー'],
+  'Kein Fahrzeug': ['No car', 'Aucun véhicule', '車両なし'],
+  'Lädt': ['Charging', 'En charge', '充電中'],
+  'Angesteckt, wartet': ['Connected, waiting', 'Branché, en attente', '接続済み、待機中'],
+  'Ladung abgeschlossen': ['Charging complete', 'Charge terminée', '充電完了'],
+  'Fehler': ['Error', 'Erreur', 'エラー'],
+  'Standard': ['Standard', 'Standard', '標準'],
+  'Eco Mode': ['Eco Mode', 'Mode Eco', 'エコモード'],
+  'Next Trip Mode': ['Next Trip Mode', 'Mode Next Trip', 'ネクストトリップモード'],
+  'Kein Laden, keine Ladesteuerungsdaten': ['Not charging, no charge control data', 'Pas de charge, aucune donnée de commande', '充電していません、充電制御データなし'],
+  'Kein Laden wegen Übertemperatur': ['Not charging due to overtemperature', 'Pas de charge, surchauffe', '過熱のため充電していません'],
+  'Kein Laden, Freigabe fehlt': ['Not charging, waiting for access', 'Pas de charge, autorisation manquante', '充電していません、アクセス許可待ち'],
+  'Laden erzwungen': ['Charging, forced on', 'Charge forcée', '充電中、強制オン'],
+  'Laden unterbunden': ['Not charging, forced off', 'Charge bloquée', '充電していません、強制オフ'],
+  'Kein Laden wegen Zeitplan': ['Not charging due to schedule', 'Pas de charge, selon le planning', 'スケジュールにより充電していません'],
+  'Kein Laden, Energiegrenze erreicht': ['Not charging, energy limit reached', 'Pas de charge, limite d’énergie atteinte', '充電していません、電力量の上限に到達'],
+  'Laden wegen niedrigem Strompreis': ['Charging, low electricity price', 'Charge, prix de l’électricité bas', '充電中、電気料金が安い'],
+  'Laden, Testladung': ['Charging, test charge', 'Charge, charge d’essai', '充電中、テスト充電'],
+  'Laden, Zeit reicht nicht': ['Charging, not enough time', 'Charge, temps insuffisant', '充電中、時間不足'],
+  'Laden bis zum automatischen Stopp': ['Charging until automatic stop', 'Charge jusqu’à l’arrêt automatique', '自動停止まで充電中'],
+  'Laden, keine Uhrzeit vorhanden': ['Charging, no clock available', 'Charge, heure non disponible', '充電中、時刻情報なし'],
+  'Laden mit PV-Überschuss': ['Charging on PV surplus', 'Charge avec surplus PV', 'PV余剰で充電中'],
+  'Laden im Rückfallbetrieb': ['Charging, fallback mode', 'Charge en mode de secours', '充電中、フォールバックモード'],
+  'Laden im Rückfallbetrieb mit Zeitplan': ['Charging, fallback with schedule', 'Charge en mode de secours avec planning', '充電中、スケジュール付きフォールバック'],
+  'Laden im Standard-Rückfallbetrieb': ['Charging, default fallback', 'Charge en mode de secours par défaut', '充電中、既定のフォールバック'],
+  'Kein Laden, Rückfallbetrieb Strompreis': ['Not charging, price fallback mode', 'Pas de charge, mode de secours prix', '充電していません、価格フォールバックモード'],
+  'Kein Laden, Rückfall auf Strompreis': ['Not charging, price fallback', 'Pas de charge, repli sur le prix', '充電していません、価格フォールバック'],
+  'Kein Laden, Rückfall auf automatischen Stopp': ['Not charging, automatic stop fallback', 'Pas de charge, repli sur l’arrêt automatique', '充電していません、自動停止フォールバック'],
+  'Laden zur Fahrzeugkompatibilität': ['Charging for car compatibility', 'Charge pour compatibilité du véhicule', '車両の互換性のため充電中'],
+  'Laden, Pause nicht erlaubt': ['Charging, pause not allowed', 'Charge, pause non autorisée', '充電中、休止は許可されていません'],
+  'Kein Laden, Abstecken wird simuliert': ['Not charging, unplugging simulated', 'Pas de charge, débranchement simulé', '充電していません、プラグ抜きをシミュレート中'],
+  'Kein Laden wegen Phasenumschaltung': ['Not charging, phase switching', 'Pas de charge, changement de phase', '充電していません、相の切り替え中'],
+  'Kein Laden, Mindestpause läuft': ['Not charging, minimum pause active', 'Pas de charge, pause minimale en cours', '充電していません、最小休止時間中'],
+  'Kein Fehler': ['No error', 'Aucune erreur', 'エラーなし'],
+  'Fehlerstrom Wechselstrom': ['Residual current AC', 'Courant résiduel AC', '漏れ電流 AC'],
+  'Fehlerstrom Gleichstrom': ['Residual current DC', 'Courant résiduel DC', '漏れ電流 DC'],
+  'Phasenfehler': ['Phase error', 'Erreur de phase', '相エラー'],
+  'Überspannung': ['Overvoltage', 'Surtension', '過電圧'],
+  'Überstrom': ['Overcurrent', 'Surintensité', '過電流'],
+  'Diodenfehler': ['Diode error', 'Erreur de diode', 'ダイオードエラー'],
+  'Ungültige Kabelkennung': ['Invalid cable coding', 'Codage du câble invalide', '無効なケーブルコード'],
+  'Erdung fehlerhaft': ['Invalid ground', 'Mise à la terre défectueuse', '接地不良'],
+  'Schütz klemmt': ['Contactor stuck', 'Contacteur bloqué', '接触器の固着'],
+  'Schütz zieht nicht an': ['Contactor not engaging', 'Le contacteur ne s’enclenche pas', '接触器が作動しない'],
+  'Fehlerstrom unbekannt': ['Residual current unknown', 'Courant résiduel inconnu', '漏れ電流 不明'],
+  'Unbekannt': ['Unknown', 'Inconnu', '不明'],
+  'Übertemperatur': ['Overtemperature', 'Surchauffe', '過熱'],
+  'Keine Kommunikation': ['No communication', 'Aucune communication', '通信なし'],
+  'Verriegelung klemmt offen': ['Lock stuck open', 'Verrouillage bloqué ouvert', 'ロックが開いたまま固着'],
+  'Verriegelung klemmt geschlossen': ['Lock stuck closed', 'Verrouillage bloqué fermé', 'ロックが閉じたまま固着'],
+  'Gelb (PV-Überschuss)': ['Yellow (PV surplus)', 'Jaune (surplus PV)', '黄(PV余剰)'],
+  'Grün (Hausspeicher)': ['Green (home battery)', 'Vert (batterie domestique)', '緑(家庭用蓄電池)'],
+  'Weiß (Netz)': ['White (grid)', 'Blanc (réseau)', '白(系統)'],
+  'Querformat (Fahrzeug rechts neben der Wallbox)': ['Landscape (car to the right of the wallbox)', 'Paysage (véhicule à droite de la borne)', '横向き(車両は充電器の右)'],
+  'Hochformat (Fahrzeug unter der Wallbox)': ['Portrait (car below the wallbox)', 'Portrait (véhicule sous la borne)', '縦向き(車両は充電器の下)'],
+  'Energiefluss (Punkte laufen zum Auto)': ['Energy flow (dots move to the car)', 'Flux d’énergie (points vers la voiture)', 'エネルギーフロー(点が車両へ移動)'],
+  'Symbol am Foto': ['Symbol on the photo', 'Symbole sur la photo', '写真上のアイコン'],
+  'Mini-Diagramm Sonne, Wallbox, Auto': ['Mini diagram sun, wallbox, car', 'Mini-schéma soleil, borne, voiture', 'ミニ図 太陽、充電器、車両'],
+  'Foto-Glow in Statusfarbe': ['Photo glow in status color', 'Halo de la photo dans la couleur d’état', '状態色の写真グロー'],
+  'Keins': ['None', 'Aucun', 'なし'],
+  'Automatisch (Foto am Chipnamen, sonst Symbol)': ['Automatic (photo by chip name, otherwise symbol)', 'Automatique (photo selon le nom de la puce, sinon symbole)', '自動(チップ名から写真、なければアイコン)'],
+  'Foto VW e-up': ['Photo VW e-up', 'Photo VW e-up', '写真 VW e-up'],
+  'Foto BYD Dolphin Surf Comfort': ['Photo BYD Dolphin Surf Comfort', 'Photo BYD Dolphin Surf Comfort', '写真 BYD Dolphin Surf Comfort'],
+  'Symbol': ['Symbol', 'Symbole', 'アイコン'],
+  'Name': ['Name', 'Nom', '名前'],
+  'Demo-Modus (alles simuliert)': ['Demo mode (everything simulated)', 'Mode démo (tout est simulé)', 'デモモード(すべてシミュレーション)'],
+  'Fahrzeug ohne aktiven Chip': ['Car without active chip', 'Véhicule sans puce active', '有効なチップがないときの車両'],
+  'Darstellung des Ladestatus': ['Charging status display', 'Affichage de l’état de charge', '充電状態の表示方法'],
+  'Ausrichtung': ['Orientation', 'Orientation', '向き'],
+  'Fahrzeug anzeigen': ['Show car', 'Afficher le véhicule', '車両を表示'],
+  'Modell': ['Model', 'Modèle', 'モデル'],
+  'Höchstwert Ladestrom (A)': ['Maximum charging current (A)', 'Courant de charge maximal (A)', '充電電流の最大値(A)'],
+  'LED-Farbe beim Laden ohne PV-Überschuss': ['LED color when charging without PV surplus', 'Couleur des LED en charge sans surplus PV', 'PV余剰なしで充電中のLED色'],
+  'Seriennummer (nur bei mehreren Wattpilot)': ['Serial number (only with several Wattpilots)', 'Numéro de série (seulement avec plusieurs Wattpilot)', 'シリアル番号(Wattpilotが複数ある場合のみ)'],
+  'Status anzeigen': ['Show status', 'Afficher l’état', '状態を表示'],
+  'Werte anzeigen': ['Show values', 'Afficher les valeurs', '値を表示'],
+  'RFID-Chip anzeigen': ['Show RFID chip', 'Afficher la puce RFID', 'RFIDチップを表示'],
+  'Regler anzeigen': ['Show controls', 'Afficher les réglages', '操作部を表示'],
+  'Ladeprotokoll anzeigen': ['Show charging log', 'Afficher le journal de charge', '充電記録を表示'],
+  'Ladestrom (Entität)': ['Charging current (entity)', 'Courant de charge (entité)', '充電電流(エンティティ)'],
+  'Ladeleistung (Entität)': ['Charging power (entity)', 'Puissance de charge (entité)', '充電電力(エンティティ)'],
+  'Fahrzeugstatus (Entität)': ['Car state (entity)', 'État du véhicule (entité)', '車両の状態(エンティティ)'],
+  'Grund des Geräts (Entität)': ['Device reason (entity)', 'Motif de l’appareil (entité)', 'デバイスの理由(エンティティ)'],
+  'Energie seit Anstecken (Entität)': ['Energy since plugging in (entity)', 'Énergie depuis le branchement (entité)', '接続後の電力量(エンティティ)'],
+  'Gesamtenergie (Entität)': ['Total energy (entity)', 'Énergie totale (entité)', '合計電力量(エンティティ)'],
+  'Fehlerstatus (Entität)': ['Error state (entity)', 'État d’erreur (entité)', 'エラーの状態(エンティティ)'],
+  'Lademodus (Entität)': ['Charging mode (entity)', 'Mode de charge (entité)', '充電モード(エンティティ)'],
+  'Aktive Transaktion (Entität)': ['Active transaction (entity)', 'Transaction active (entité)', '有効なトランザクション(エンティティ)'],
+  'Registrierte RFID-Karten (Entität)': ['Registered RFID cards (entity)', 'Cartes RFID enregistrées (entité)', '登録済みRFIDカード(エンティティ)'],
+  'Chip ': ['Chip ', 'Puce ', 'チップ '],
+  'Chip: ': ['Chip: ', 'Puce : ', 'チップ: '],
+  'Keine Konfiguration angegeben.': ['No configuration given.', 'Aucune configuration indiquée.', '設定が指定されていません。'],
+  'Unbekanntes Modell: ': ['Unknown model: ', 'Modèle inconnu : ', '不明なモデル: '],
+  ' (erlaubt: ': [' (allowed: ', ' (autorisés : ', ' (使用可能: '],
+  'Gast': ['Guest', 'Invité', 'ゲスト'],
+  'Zusatzinformationen anzeigen': ['Show additional information', 'Afficher des informations supplémentaires', '追加情報を表示'],
+  'Fahrzeuge (aus den RFID-Chips erkannt)': ['Cars (detected from the RFID chips)', 'Véhicules (reconnus par les puces RFID)', '車両(RFIDチップから認識)'],
+  'Entitäten manuell angeben (optional)': ['Set entities manually (optional)', 'Indiquer les entités manuellement (facultatif)', 'エンティティを手動で指定(任意)'],
+  'ohne Namen': ['unnamed', 'sans nom', '名前なし'],
+  'Chip {n} ({name}): eigenes Foto': ['Chip {n} ({name}): own photo', 'Puce {n} ({name}) : photo personnelle', 'チップ{n}({name}): 独自の写真'],
+  'Chip {n} ({name}): Bild': ['Chip {n} ({name}): image', 'Puce {n} ({name}) : image', 'チップ{n}({name}): 画像'],
+  'Optional, z. B. /local/autos/zoe.png. Hat Vorrang vor der Auswahl „Bild“.': ['Optional, e.g. /local/autos/zoe.png. Takes precedence over the “image” selection.', 'Facultatif, par exemple /local/autos/zoe.png. Prioritaire sur le choix « image ».', '任意。例: /local/autos/zoe.png。「画像」の選択より優先されます。'],
+  'Automatisch: Foto {name}': ['Automatic: photo {name}', 'Automatique : photo {name}', '自動: 写真 {name}'],
+  'Automatisch: Symbol, kein passendes Foto am Chipnamen': ['Automatic: symbol, no photo matches the chip name', 'Automatique : symbole, aucune photo ne correspond au nom de la puce', '自動: アイコン(チップ名に合う写真なし)'],
+  'Unbekanntes Modell': ['Unknown model', 'Modèle inconnu', '不明なモデル'],
+  'Keine Wattpilot-Entitäten gefunden. Ist die Integration eingerichtet?': ['No Wattpilot entities found. Is the integration set up?', 'Aucune entité Wattpilot trouvée. L’intégration est-elle configurée ?', 'Wattpilotのエンティティが見つかりません。統合は設定されていますか?'],
+  'Mehrere Wattpilot gefunden, es wird der erste genutzt. Mit "serial" lässt sich das ändern.': ['Several Wattpilots found, the first one is used. Change this with "serial".', 'Plusieurs Wattpilot trouvés, le premier est utilisé. Modifiable avec "serial".', 'Wattpilotが複数見つかったため、最初のものを使用します。"serial"で変更できます。'],
+  'Entitäten konnten nicht automatisch gefunden werden ({error}). Bitte die IDs im Editor unter "Entitäten manuell angeben" eintragen.': ['Entities could not be found automatically ({error}). Please enter the IDs in the editor under "Set entities manually".', 'Les entités n’ont pas pu être trouvées automatiquement ({error}). Saisissez les ID dans l’éditeur sous « Indiquer les entités manuellement ».', 'エンティティを自動検出できませんでした({error})。エディターの「エンティティを手動で指定」にIDを入力してください。'],
+  'Ladestrom': ['Charging current', 'Courant de charge', '充電電流'],
+  'Leistung': ['Power', 'Puissance', '電力'],
+  'Energie seit Anstecken': ['Energy since plugging in', 'Énergie depuis le branchement', '接続後の電力量'],
+  'Gesamtenergie': ['Total energy', 'Énergie totale', '合計電力量'],
+  'Gesamt mit diesem Chip': ['Total with this chip', 'Total avec cette puce', 'このチップの合計'],
+  'Kein Chip aktiv': ['No chip active', 'Aucune puce active', '有効なチップなし'],
+  'Lademodus': ['Charging mode', 'Mode de charge', '充電モード'],
+  'Ladestrom in Ampere': ['Charging current in amperes', 'Courant de charge en ampères', '充電電流(アンペア)'],
+  'Ladeprotokoll (Gesamt pro Fahrzeug)': ['Charging log (total per car)', 'Journal de charge (total par véhicule)', '充電記録(車両ごとの合計)'],
+  'Lademodus-Entität nicht gefunden. Im Editor unter "Entitäten manuell angeben" den Lademodus eintragen.': ['Charging mode entity not found. Enter the charging mode in the editor under "Set entities manually".', 'Entité du mode de charge introuvable. Indiquez le mode de charge dans l’éditeur sous « Indiquer les entités manuellement ».', '充電モードのエンティティが見つかりません。エディターの「エンティティを手動で指定」に充電モードを入力してください。'],
+  'Umschalten fehlgeschlagen: ': ['Switching failed: ', 'Échec du changement : ', '切り替えに失敗しました: '],
+  'letzte Ladung {kwh} kWh': ['last charge {kwh} kWh', 'dernière charge {kwh} kWh', '前回の充電 {kwh} kWh'],
+  'Werte für {name}': ['Values for {name}', 'Valeurs pour {name}', '{name}の値'],
+  'Fehler: ': ['Error: ', 'Erreur : ', 'エラー: '],
+  'Kein Chip aktiv ({n} registriert)': ['No chip active ({n} registered)', 'Aucune puce active ({n} enregistrées)', '有効なチップなし({n}枚登録済み)'],
+  'Demo-Modus: alle Werte sind simuliert.': ['Demo mode: all values are simulated.', 'Mode démo : toutes les valeurs sont simulées.', 'デモモード: すべての値はシミュレーションです。'],
+  'Lädt mit PV-Überschuss': ['Charging with PV surplus', 'Charge avec surplus PV', 'PV余剰で充電中'],
+  'Wartet auf PV-Überschuss': ['Waiting for PV surplus', 'En attente de surplus PV', 'PV余剰を待機中'],
+  'Wallbox-Grafik des Fronius Wattpilot mit animiertem LED-Ring. Zusatzinformationen sind im Editor zuschaltbar.': ['Wallbox graphic of the Fronius Wattpilot with animated LED ring. Additional information can be switched on in the editor.', 'Graphique de la borne Fronius Wattpilot avec anneau LED animé. Des informations supplémentaires peuvent être activées dans l’éditeur.', 'Fronius Wattpilotの充電器グラフィックとアニメーションLEDリング。追加情報はエディターで表示できます。'],
+};
+let uiHass = null;
+function uiLang() {
+  const hass = uiHass || document.querySelector('home-assistant')?.hass;
+  const raw = hass?.locale?.language || hass?.language || navigator.language || 'en';
+  const short = String(raw).slice(0, 2).toLowerCase();
+  return short === 'de' || TEXT_LANGS.includes(short) ? short : 'en';
+}
+function T(text, vars) {
+  const i = TEXT_LANGS.indexOf(uiLang());
+  let out = (i >= 0 && TEXTS[text]?.[i]) || text;
+  for (const key in vars) out = out.split(`{${key}}`).join(vars[key]);
+  return out;
+}
+
 const CARD_VERSION = '1.5.0';
 const CARD_TAG = 'fronius-card-by-lutarym';
 const INTEGRATION_DOMAIN = 'fronius_wattpilot_lutarym';
@@ -17,76 +168,76 @@ const COLORS = {
 };
 
 const MODELS = {
-  'home': 'Go / Home (weiß)',
-  'flex-home': 'Flex Home (hell)',
-  'flex-pro': 'Flex Pro (anthrazit)',
+  get 'home'() { return T('Go / Home (weiß)'); },
+  get 'flex-home'() { return T('Flex Home (hell)'); },
+  get 'flex-pro'() { return T('Flex Pro (anthrazit)'); },
 };
 
 // Texte aus den Übersetzungen der Integration (de.json), Schlüssel sind die Zustände
 const CAR_LABEL = {
-  unknown_error: 'Unbekannt oder Fehler',
-  idle: 'Kein Fahrzeug',
-  charging: 'Lädt',
-  waitcar: 'Angesteckt, wartet',
-  complete: 'Ladung abgeschlossen',
-  error: 'Fehler',
+  get unknown_error() { return T('Unbekannt oder Fehler'); },
+  get idle() { return T('Kein Fahrzeug'); },
+  get charging() { return T('Lädt'); },
+  get waitcar() { return T('Angesteckt, wartet'); },
+  get complete() { return T('Ladung abgeschlossen'); },
+  get error() { return T('Fehler'); },
 };
-const LMO_LABEL = { standard: 'Standard', eco: 'Eco Mode', nexttrip: 'Next Trip Mode' };
+const LMO_LABEL = { get standard() { return T('Standard'); }, get eco() { return T('Eco Mode'); }, get nexttrip() { return T('Next Trip Mode'); } };
 const MODEL_STATUS_LABEL = {
-  notchargingbecausenochargectrldata: 'Kein Laden, keine Ladesteuerungsdaten',
-  notchargingbecauseovertemperature: 'Kein Laden wegen Übertemperatur',
-  notchargingbecauseaccesscontrolwait: 'Kein Laden, Freigabe fehlt',
-  chargingbecauseforcestateon: 'Laden erzwungen',
-  notchargingbecauseforcestateoff: 'Laden unterbunden',
-  notchargingbecausescheduler: 'Kein Laden wegen Zeitplan',
-  notchargingbecauseenergylimit: 'Kein Laden, Energiegrenze erreicht',
-  chargingbecauseawattarpricelow: 'Laden wegen niedrigem Strompreis',
-  chargingbecauseautomaticstoptestladung: 'Laden, Testladung',
-  chargingbecauseautomaticstopnotenoughtime: 'Laden, Zeit reicht nicht',
-  chargingbecauseautomaticstop: 'Laden bis zum automatischen Stopp',
-  chargingbecauseautomaticstopnoclock: 'Laden, keine Uhrzeit vorhanden',
-  chargingbecausepvsurplus: 'Laden mit PV-Überschuss',
-  chargingbecausefallbackgoedefault: 'Laden im Rückfallbetrieb',
-  chargingbecausefallbackgoescheduler: 'Laden im Rückfallbetrieb mit Zeitplan',
-  chargingbecausefallbackdefault: 'Laden im Standard-Rückfallbetrieb',
-  notchargingbecausefallbackgoeawattar: 'Kein Laden, Rückfallbetrieb Strompreis',
-  notchargingbecausefallbackawattar: 'Kein Laden, Rückfall auf Strompreis',
-  notchargingbecausefallbackautomaticstop: 'Kein Laden, Rückfall auf automatischen Stopp',
-  chargingbecausecarcompatibilitykeepalive: 'Laden zur Fahrzeugkompatibilität',
-  chargingbecausechargepausenotallowed: 'Laden, Pause nicht erlaubt',
-  notchargingbecausesimulateunplugging: 'Kein Laden, Abstecken wird simuliert',
-  notchargingbecausephaseswitch: 'Kein Laden wegen Phasenumschaltung',
-  notchargingbecauseminpauseduration: 'Kein Laden, Mindestpause läuft',
+  get notchargingbecausenochargectrldata() { return T('Kein Laden, keine Ladesteuerungsdaten'); },
+  get notchargingbecauseovertemperature() { return T('Kein Laden wegen Übertemperatur'); },
+  get notchargingbecauseaccesscontrolwait() { return T('Kein Laden, Freigabe fehlt'); },
+  get chargingbecauseforcestateon() { return T('Laden erzwungen'); },
+  get notchargingbecauseforcestateoff() { return T('Laden unterbunden'); },
+  get notchargingbecausescheduler() { return T('Kein Laden wegen Zeitplan'); },
+  get notchargingbecauseenergylimit() { return T('Kein Laden, Energiegrenze erreicht'); },
+  get chargingbecauseawattarpricelow() { return T('Laden wegen niedrigem Strompreis'); },
+  get chargingbecauseautomaticstoptestladung() { return T('Laden, Testladung'); },
+  get chargingbecauseautomaticstopnotenoughtime() { return T('Laden, Zeit reicht nicht'); },
+  get chargingbecauseautomaticstop() { return T('Laden bis zum automatischen Stopp'); },
+  get chargingbecauseautomaticstopnoclock() { return T('Laden, keine Uhrzeit vorhanden'); },
+  get chargingbecausepvsurplus() { return T('Laden mit PV-Überschuss'); },
+  get chargingbecausefallbackgoedefault() { return T('Laden im Rückfallbetrieb'); },
+  get chargingbecausefallbackgoescheduler() { return T('Laden im Rückfallbetrieb mit Zeitplan'); },
+  get chargingbecausefallbackdefault() { return T('Laden im Standard-Rückfallbetrieb'); },
+  get notchargingbecausefallbackgoeawattar() { return T('Kein Laden, Rückfallbetrieb Strompreis'); },
+  get notchargingbecausefallbackawattar() { return T('Kein Laden, Rückfall auf Strompreis'); },
+  get notchargingbecausefallbackautomaticstop() { return T('Kein Laden, Rückfall auf automatischen Stopp'); },
+  get chargingbecausecarcompatibilitykeepalive() { return T('Laden zur Fahrzeugkompatibilität'); },
+  get chargingbecausechargepausenotallowed() { return T('Laden, Pause nicht erlaubt'); },
+  get notchargingbecausesimulateunplugging() { return T('Kein Laden, Abstecken wird simuliert'); },
+  get notchargingbecausephaseswitch() { return T('Kein Laden wegen Phasenumschaltung'); },
+  get notchargingbecauseminpauseduration() { return T('Kein Laden, Mindestpause läuft'); },
 };
 // Fehlertexte aus de.json der Integration (Schlüssel = Zustand von err)
 const ERR_LABEL = {
-  none: 'Kein Fehler', fiac: 'Fehlerstrom Wechselstrom', fidc: 'Fehlerstrom Gleichstrom',
-  phase: 'Phasenfehler', overvolt: 'Überspannung', overamp: 'Überstrom', diode: 'Diodenfehler',
-  ppinvalid: 'Ungültige Kabelkennung', gndinvalid: 'Erdung fehlerhaft', contactorstuck: 'Schütz klemmt',
-  contactormiss: 'Schütz zieht nicht an', fiunknown: 'Fehlerstrom unbekannt', unknown: 'Unbekannt',
-  overtemp: 'Übertemperatur', nocomm: 'Keine Kommunikation', statuslockstuckopen: 'Verriegelung klemmt offen',
-  statuslockstucklocked: 'Verriegelung klemmt geschlossen',
+  get none() { return T('Kein Fehler'); }, get fiac() { return T('Fehlerstrom Wechselstrom'); }, get fidc() { return T('Fehlerstrom Gleichstrom'); },
+  get phase() { return T('Phasenfehler'); }, get overvolt() { return T('Überspannung'); }, get overamp() { return T('Überstrom'); }, get diode() { return T('Diodenfehler'); },
+  get ppinvalid() { return T('Ungültige Kabelkennung'); }, get gndinvalid() { return T('Erdung fehlerhaft'); }, get contactorstuck() { return T('Schütz klemmt'); },
+  get contactormiss() { return T('Schütz zieht nicht an'); }, get fiunknown() { return T('Fehlerstrom unbekannt'); }, get unknown() { return T('Unbekannt'); },
+  get overtemp() { return T('Übertemperatur'); }, get nocomm() { return T('Keine Kommunikation'); }, get statuslockstuckopen() { return T('Verriegelung klemmt offen'); },
+  get statuslockstucklocked() { return T('Verriegelung klemmt geschlossen'); },
 };
 const LED_SOURCE_COLOR = { pv: COLORS.yellow, battery: COLORS.green, grid: COLORS.white };
 const LED_SOURCE_OPTIONS = [
-  { value: 'pv', label: 'Gelb (PV-Überschuss)' },
-  { value: 'battery', label: 'Grün (Hausspeicher)' },
-  { value: 'grid', label: 'Weiß (Netz)' },
+  { value: 'pv', get label() { return T('Gelb (PV-Überschuss)'); } },
+  { value: 'battery', get label() { return T('Grün (Hausspeicher)'); } },
+  { value: 'grid', get label() { return T('Weiß (Netz)'); } },
 ];
 
 // Fahrzeuge: Fotos (freigestellt, transparenter Hintergrund)
 const LAYOUT_OPTIONS = [
-  { value: 'landscape', label: 'Querformat (Fahrzeug rechts neben der Wallbox)' },
-  { value: 'portrait', label: 'Hochformat (Fahrzeug unter der Wallbox)' },
+  { value: 'landscape', get label() { return T('Querformat (Fahrzeug rechts neben der Wallbox)'); } },
+  { value: 'portrait', get label() { return T('Hochformat (Fahrzeug unter der Wallbox)'); } },
 ];
 const CAR_STYLE_OPTIONS = [
-  { value: 'flow', label: 'Energiefluss (Punkte laufen zum Auto)' },
-  { value: 'badge', label: 'Symbol am Foto' },
-  { value: 'diagram', label: 'Mini-Diagramm Sonne, Wallbox, Auto' },
-  { value: 'glow', label: 'Foto-Glow in Statusfarbe' },
+  { value: 'flow', get label() { return T('Energiefluss (Punkte laufen zum Auto)'); } },
+  { value: 'badge', get label() { return T('Symbol am Foto'); } },
+  { value: 'diagram', get label() { return T('Mini-Diagramm Sonne, Wallbox, Auto'); } },
+  { value: 'glow', get label() { return T('Foto-Glow in Statusfarbe'); } },
 ];
 const VEHICLE_OPTIONS = [
-  { value: 'none', label: 'Keins' },
+  { value: 'none', get label() { return T('Keins'); } },
   { value: 'vw-e-up', label: 'VW e-up' },
   { value: 'byd-dolphin-surf', label: 'BYD Dolphin Surf Comfort' },
 ];
@@ -96,10 +247,10 @@ const VEHICLES = {
 };
 // Bild je Chip im Editor. Jeder Chip ist ein Fahrzeug, sein Name kommt aus der Integration.
 const CHIP_IMAGE_OPTIONS = [
-  { value: 'auto', label: 'Automatisch (Foto am Chipnamen, sonst Symbol)' },
-  { value: 'vw-e-up', label: 'Foto VW e-up' },
-  { value: 'byd-dolphin-surf', label: 'Foto BYD Dolphin Surf Comfort' },
-  { value: 'icon', label: 'Symbol' },
+  { value: 'auto', get label() { return T('Automatisch (Foto am Chipnamen, sonst Symbol)'); } },
+  { value: 'vw-e-up', get label() { return T('Foto VW e-up'); } },
+  { value: 'byd-dolphin-surf', get label() { return T('Foto BYD Dolphin Surf Comfort'); } },
+  { value: 'icon', get label() { return T('Symbol'); } },
 ];
 // Symbol für Fahrzeuge ohne Foto (Icon aus Home Assistant)
 const VEHICLE_ICON = 'mdi:car-electric';
@@ -171,31 +322,31 @@ const ENTITY_FIELDS = [
 ];
 
 const FIELD_LABEL = {
-  name: 'Name',
-  demo: 'Demo-Modus (alles simuliert)',
-  vehicle: 'Fahrzeug ohne aktiven Chip',
-  car_style: 'Darstellung des Ladestatus',
-  layout: 'Ausrichtung',
-  show_car: 'Fahrzeug anzeigen',
-  model: 'Modell',
-  max_current: 'Höchstwert Ladestrom (A)',
-  led_source: 'LED-Farbe beim Laden ohne PV-Überschuss',
-  serial: 'Seriennummer (nur bei mehreren Wattpilot)',
-  show_status: 'Status anzeigen',
-  show_values: 'Werte anzeigen',
-  show_chip: 'RFID-Chip anzeigen',
-  show_controls: 'Regler anzeigen',
-  show_log: 'Ladeprotokoll anzeigen',
-  charging_current: 'Ladestrom (Entität)',
-  power: 'Ladeleistung (Entität)',
-  car: 'Fahrzeugstatus (Entität)',
-  model_status: 'Grund des Geräts (Entität)',
-  session_energy: 'Energie seit Anstecken (Entität)',
-  total_energy: 'Gesamtenergie (Entität)',
-  error: 'Fehlerstatus (Entität)',
-  mode: 'Lademodus (Entität)',
-  active_card: 'Aktive Transaktion (Entität)',
-  cards: 'Registrierte RFID-Karten (Entität)',
+  get name() { return T('Name'); },
+  get demo() { return T('Demo-Modus (alles simuliert)'); },
+  get vehicle() { return T('Fahrzeug ohne aktiven Chip'); },
+  get car_style() { return T('Darstellung des Ladestatus'); },
+  get layout() { return T('Ausrichtung'); },
+  get show_car() { return T('Fahrzeug anzeigen'); },
+  get model() { return T('Modell'); },
+  get max_current() { return T('Höchstwert Ladestrom (A)'); },
+  get led_source() { return T('LED-Farbe beim Laden ohne PV-Überschuss'); },
+  get serial() { return T('Seriennummer (nur bei mehreren Wattpilot)'); },
+  get show_status() { return T('Status anzeigen'); },
+  get show_values() { return T('Werte anzeigen'); },
+  get show_chip() { return T('RFID-Chip anzeigen'); },
+  get show_controls() { return T('Regler anzeigen'); },
+  get show_log() { return T('Ladeprotokoll anzeigen'); },
+  get charging_current() { return T('Ladestrom (Entität)'); },
+  get power() { return T('Ladeleistung (Entität)'); },
+  get car() { return T('Fahrzeugstatus (Entität)'); },
+  get model_status() { return T('Grund des Geräts (Entität)'); },
+  get session_energy() { return T('Energie seit Anstecken (Entität)'); },
+  get total_energy() { return T('Gesamtenergie (Entität)'); },
+  get error() { return T('Fehlerstatus (Entität)'); },
+  get mode() { return T('Lademodus (Entität)'); },
+  get active_card() { return T('Aktive Transaktion (Entität)'); },
+  get cards() { return T('Registrierte RFID-Karten (Entität)'); },
 };
 
 // RFID-Chips: Plätze im Wattpilot (trx = Platz, 0 = ohne Chip)
@@ -236,7 +387,7 @@ class FroniusCardByLutarym extends HTMLElement {
   // ---------- Home-Assistant-Schnittstelle ----------
 
   setConfig(config) {
-    if (!config) throw new Error('Keine Konfiguration angegeben.');
+    if (!config) throw new Error(T('Keine Konfiguration angegeben.'));
     this._config = Object.assign({
       name: 'Wattpilot',
       model: 'flex-home',
@@ -255,9 +406,10 @@ class FroniusCardByLutarym extends HTMLElement {
       demo: false,
     }, config);
     if (!MODELS[this._config.model]) {
-      throw new Error('Unbekanntes Modell: ' + this._config.model + ' (erlaubt: ' + Object.keys(MODELS).join(', ') + ')');
+      throw new Error(T('Unbekanntes Modell: ') + this._config.model + T(' (erlaubt: ') + Object.keys(MODELS).join(', ') + ')');
     }
     this._built = false;
+    this._lang = uiLang();
     this._build();
     this.shadowRoot.querySelector('.card').dataset.layout = this._config.layout === 'portrait' ? 'portrait' : 'landscape';
     this._update();
@@ -266,6 +418,9 @@ class FroniusCardByLutarym extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    uiHass = hass;
+    // Andere Sprache: die Karte neu aufbauen
+    if (this._config && this._lang !== uiLang()) this.setConfig(this._config);
     if (!this._config?.demo && !this._discovered && !this._discovering) this._discover();
     this._update();
   }
@@ -292,7 +447,7 @@ class FroniusCardByLutarym extends HTMLElement {
     const demoCards = [
       { index: 1, name: 'VW e-up', energy: 42310, last: 5200 },
       { index: 2, name: 'BYD Dolphin', energy: 18720, last: 8400 },
-      { index: 3, name: 'Gast', energy: 950, last: 950 },
+      { index: 3, name: T('Gast'), energy: 950, last: 950 },
     ];
     this._rememberChips(demoCards);
     return {
@@ -350,7 +505,7 @@ class FroniusCardByLutarym extends HTMLElement {
         { name: 'serial', selector: { text: {} } },
         {
           type: 'expandable',
-          title: 'Zusatzinformationen anzeigen',
+          title: T('Zusatzinformationen anzeigen'),
           name: '',
           flatten: true,
           schema: [
@@ -364,14 +519,14 @@ class FroniusCardByLutarym extends HTMLElement {
         },
         ...(chipFields.length ? [{
           type: 'expandable',
-          title: 'Fahrzeuge (aus den RFID-Chips erkannt)',
+          title: T('Fahrzeuge (aus den RFID-Chips erkannt)'),
           name: '',
           flatten: true,
           schema: chipFields,
         }] : []),
         {
           type: 'expandable',
-          title: 'Entitäten manuell angeben (optional)',
+          title: T('Entitäten manuell angeben (optional)'),
           name: '',
           flatten: true,
           schema: entityFields,
@@ -380,23 +535,23 @@ class FroniusCardByLutarym extends HTMLElement {
       computeLabel: (field) => {
         const m = /^chip_(\d+)(_image)?$/.exec(field.name || '');
         if (m) {
-          const n = CHIP_NAMES[Number(m[1]) - 1] || 'ohne Namen';
-          return m[2] ? `Chip ${m[1]} (${n}): eigenes Foto` : `Chip ${m[1]} (${n}): Bild`;
+          const n = CHIP_NAMES[Number(m[1]) - 1] || T('ohne Namen');
+          return T(m[2] ? 'Chip {n} ({name}): eigenes Foto' : 'Chip {n} ({name}): Bild', { n: m[1], name: n });
         }
         return FIELD_LABEL[field.name];
       },
       computeHelper: (field) => {
         if (field.name === 'name') return 'Fronius Card by Lutarym v' + CARD_VERSION;
         const m = /^chip_(\d+)(_image)?$/.exec(field.name || '');
-        if (m && m[2]) return 'Optional, z. B. /local/autos/zoe.png. Hat Vorrang vor der Auswahl „Bild“.';
+        if (m && m[2]) return T('Optional, z. B. /local/autos/zoe.png. Hat Vorrang vor der Auswahl „Bild“.');
         if (m) {
           const auto = vehicleFromName(CHIP_NAMES[Number(m[1]) - 1]);
-          return auto ? `Automatisch: Foto ${VEHICLES[auto].name}` : 'Automatisch: Symbol, kein passendes Foto am Chipnamen';
+          return auto ? T('Automatisch: Foto {name}', { name: VEHICLES[auto].name }) : T('Automatisch: Symbol, kein passendes Foto am Chipnamen');
         }
         return undefined;
       },
       assertConfig: (config) => {
-        if (config.model && !MODELS[config.model]) throw new Error('Unbekanntes Modell');
+        if (config.model && !MODELS[config.model]) throw new Error(T('Unbekanntes Modell'));
       },
     };
   }
@@ -431,16 +586,16 @@ class FroniusCardByLutarym extends HTMLElement {
       });
       const serials = Object.keys(bySerial);
       if (!serials.length) {
-        this._discoverMsg = 'Keine Wattpilot-Entitäten gefunden. Ist die Integration eingerichtet?';
+        this._discoverMsg = T('Keine Wattpilot-Entitäten gefunden. Ist die Integration eingerichtet?');
       } else {
         const chosen = this._config?.serial && bySerial[this._config.serial] ? this._config.serial : serials[0];
         this._entityMap = bySerial[chosen];
         if (serials.length > 1 && !this._config?.serial) {
-          this._discoverMsg = 'Mehrere Wattpilot gefunden, es wird der erste genutzt. Mit "serial" lässt sich das ändern.';
+          this._discoverMsg = T('Mehrere Wattpilot gefunden, es wird der erste genutzt. Mit "serial" lässt sich das ändern.');
         }
       }
     } catch (e) {
-      this._discoverMsg = 'Entitäten konnten nicht automatisch gefunden werden (' + (e?.message || e) + '). Bitte die IDs im Editor unter "Entitäten manuell angeben" eintragen.';
+      this._discoverMsg = T('Entitäten konnten nicht automatisch gefunden werden ({error}). Bitte die IDs im Editor unter "Entitäten manuell angeben" eintragen.', { error: e?.message || e });
     } finally {
       this._discovered = true;
       this._discovering = false;
@@ -735,30 +890,30 @@ class FroniusCardByLutarym extends HTMLElement {
           </div>
           <div class="values" id="valuesBox" hidden>
             <div class="valhead" id="valHead" hidden></div>
-            <div class="val"><div class="k">Ladestrom</div><div class="v" id="vA">-</div></div>
-            <div class="val"><div class="k">Leistung</div><div class="v" id="vW">-</div></div>
-            <div class="val"><div class="k">Energie seit Anstecken</div><div class="v" id="vS">-</div></div>
-            <div class="val"><div class="k">Gesamtenergie</div><div class="v" id="vT">-</div></div>
-            <div class="val" id="valChip" hidden><div class="k">Gesamt mit diesem Chip</div><div class="v" id="vC">-</div></div>
+            <div class="val"><div class="k">${T('Ladestrom')}</div><div class="v" id="vA">-</div></div>
+            <div class="val"><div class="k">${T('Leistung')}</div><div class="v" id="vW">-</div></div>
+            <div class="val"><div class="k">${T('Energie seit Anstecken')}</div><div class="v" id="vS">-</div></div>
+            <div class="val"><div class="k">${T('Gesamtenergie')}</div><div class="v" id="vT">-</div></div>
+            <div class="val" id="valChip" hidden><div class="k">${T('Gesamt mit diesem Chip')}</div><div class="v" id="vC">-</div></div>
           </div>
-          <div class="chip" id="chipBox" hidden><span class="dot"></span><span id="chipText">Kein Chip aktiv</span></div>
+          <div class="chip" id="chipBox" hidden><span class="dot"></span><span id="chipText">${T('Kein Chip aktiv')}</span></div>
           <div class="controls" id="controlsBox" hidden>
             <div class="row" id="modeRow" hidden>
-              <h3>Lademodus</h3>
-              <div class="seg" id="modes" role="group" aria-label="Lademodus"></div>
+              <h3>${T('Lademodus')}</h3>
+              <div class="seg" id="modes" role="group" aria-label="${T('Lademodus')}"></div>
             </div>
             <div class="row">
-              <h3>Ladestrom</h3>
+              <h3>${T('Ladestrom')}</h3>
               <div class="slider">
                 <span class="msg">6 A</span>
-                <input type="range" id="amp" min="6" max="${Number(c.max_current)}" step="1" aria-label="Ladestrom in Ampere">
+                <input type="range" id="amp" min="6" max="${Number(c.max_current)}" step="1" aria-label="${T('Ladestrom in Ampere')}">
                 <output id="ampOut" for="amp">-</output>
               </div>
             </div>
           </div>
           <div class="msg" id="discoverMsg"></div>
         </div>
-        <div class="logbox" id="logBox" hidden><h3>Ladeprotokoll (Gesamt pro Fahrzeug)</h3><div id="logRows"></div></div>
+        <div class="logbox" id="logBox" hidden><h3>${T('Ladeprotokoll (Gesamt pro Fahrzeug)')}</h3><div id="logRows"></div></div>
         </div>
         </div>
       </div>`;
@@ -795,13 +950,13 @@ class FroniusCardByLutarym extends HTMLElement {
       const id = this._ent(KEYS.mode);
       if (!this._hass) return;
       if (!id) {
-        const msg = 'Lademodus-Entität nicht gefunden. Im Editor unter "Entitäten manuell angeben" den Lademodus eintragen.';
+        const msg = T('Lademodus-Entität nicht gefunden. Im Editor unter "Entitäten manuell angeben" den Lademodus eintragen.');
         console.warn('[Fronius Card by Lutarym] ' + msg);
         this._setNotice(msg);
         return;
       }
       Promise.resolve(this._hass.callService('select', 'select_option', { entity_id: id, option: btn.dataset.opt }))
-        .catch((e) => this._setNotice('Umschalten fehlgeschlagen: ' + (e?.message || e)));
+        .catch((e) => this._setNotice(T('Umschalten fehlgeschlagen: ') + (e?.message || e)));
     };
     this._modeBtns.forEach((btn) => {
       btn.addEventListener('click', () => press(btn));
@@ -872,7 +1027,7 @@ class FroniusCardByLutarym extends HTMLElement {
       <circle cx="100" cy="206" r="62" fill="url(#fFace)"/>
       <g id="led" filter="url(#fGlow)">${segs.join('')}</g>
       <g transform="translate(100 176) scale(.9)" fill="none" stroke="${P.txt}" stroke-width="1.6" stroke-linecap="round"><circle r="2"/><path d="M-6 -4 Q-8 0 -6 4"/><path d="M6 -4 Q8 0 6 4"/><path d="M-10 -8 Q-14 0 -10 8"/><path d="M10 -8 Q14 0 10 8"/></g>
-      <g class="mode-btn" data-opt="standard" role="button" tabindex="0" aria-label="Standard" transform="translate(78 210)"><circle r="11" fill="transparent"/><circle class="ring" r="8" fill="none" stroke="${P.sub}" stroke-width="1"/><path d="M1 -5 L-3 1 H0 L-1 5 L3 -1 H0 Z" fill="${P.txt}"/><circle class="ind" cy="-14" r="1.8" fill="#ffffff" stroke="#3a3f47" stroke-width=".4" opacity="0"/></g>
+      <g class="mode-btn" data-opt="standard" role="button" tabindex="0" aria-label="${T('Standard')}" transform="translate(78 210)"><circle r="11" fill="transparent"/><circle class="ring" r="8" fill="none" stroke="${P.sub}" stroke-width="1"/><path d="M1 -5 L-3 1 H0 L-1 5 L3 -1 H0 Z" fill="${P.txt}"/><circle class="ind" cy="-14" r="1.8" fill="#ffffff" stroke="#3a3f47" stroke-width=".4" opacity="0"/></g>
       <g class="mode-btn" data-opt="eco" role="button" tabindex="0" aria-label="Eco" transform="translate(100 210)"><circle r="11" fill="transparent"/><circle class="ring" r="8" fill="none" stroke="${P.sub}" stroke-width="1"/><path d="M-4 3 C-5 -2 -1 -5 4 -5 C4 0 1 4 -4 3 Z M-4 3 L1 -1" fill="none" stroke="${P.txt}" stroke-width="1.1" stroke-linejoin="round"/><circle class="ind" cy="-14" r="1.8" fill="#ffffff" stroke="#3a3f47" stroke-width=".4" opacity="0"/></g>
       <g class="mode-btn" data-opt="nexttrip" role="button" tabindex="0" aria-label="Next Trip" transform="translate(122 210)"><circle r="11" fill="transparent"/><circle class="ring" r="8" fill="none" stroke="${P.sub}" stroke-width="1"/><circle r="4" fill="none" stroke="${P.txt}" stroke-width="1"/><path d="M0 -2.5 V0 L2 1.2" fill="none" stroke="${P.txt}" stroke-width="1" stroke-linecap="round"/><circle class="ind" cy="-14" r="1.8" fill="#ffffff" stroke="#3a3f47" stroke-width=".4" opacity="0"/></g>
       <text id="disp" x="121" y="243" text-anchor="middle" font-size="16" font-weight="700" fill="${P.txt}" font-family="ui-monospace, Menlo, Consolas, monospace">-</text>
@@ -908,15 +1063,15 @@ class FroniusCardByLutarym extends HTMLElement {
       cardList.forEach((k) => {
         const veh = this._chipVehicle(k.index);
         const key = veh ? 'v:' + veh : 'c:' + k.index;
-        if (!groups.has(key)) groups.set(key, { title: veh ? VEHICLES[veh].name : (k.name || 'Chip ' + k.index), veh, chips: [], energy: 0, act: false, last: [] });
+        if (!groups.has(key)) groups.set(key, { title: veh ? VEHICLES[veh].name : (k.name || T('Chip ') + k.index), veh, chips: [], energy: 0, act: false, last: [] });
         const g = groups.get(key);
-        g.chips.push(k.name || 'Chip ' + k.index);
+        g.chips.push(k.name || T('Chip ') + k.index);
         g.energy += k.energy;
         if (typeof k.last === 'number') g.last.push(k.last);
         if (active && active.index === k.index) g.act = true;
       });
       els.logRows.innerHTML = [...groups.values()].sort((x, y) => y.energy - x.energy).map((g) =>
-        `<div class="logrow${g.act ? ' act' : ''}"><span>${escapeHtml(g.title)}<small>${escapeHtml([g.veh ? 'Chip: ' + g.chips.join(', ') : '', g.chips.length === 1 && g.last.length === 1 ? `letzte Ladung ${fmt(g.last[0] / 1000, 1)} kWh` : ''].filter(Boolean).join(', '))}</small></span><span>${fmt(g.energy / 1000, 2)} kWh</span></div>`
+        `<div class="logrow${g.act ? ' act' : ''}"><span>${escapeHtml(g.title)}<small>${escapeHtml([g.veh ? T('Chip: ') + g.chips.join(', ') : '', g.chips.length === 1 && g.last.length === 1 ? T('letzte Ladung {kwh} kWh', { kwh: fmt(g.last[0] / 1000, 1) }) : ''].filter(Boolean).join(', '))}</small></span><span>${fmt(g.energy / 1000, 2)} kWh</span></div>`
       ).join('');
     }
 
@@ -924,17 +1079,17 @@ class FroniusCardByLutarym extends HTMLElement {
     els.valHead.hidden = !active;
     els.valChip.hidden = !active;
     if (active) {
-      const chipName = active.name || 'Chip ' + active.index;
+      const chipName = active.name || T('Chip ') + active.index;
       const who = activeVeh ? VEHICLES[activeVeh].name : chipName;
-      els.valHead.innerHTML = `Werte für ${escapeHtml(who)}<small>${activeVeh ? 'Chip ' + escapeHtml(chipName) : 'Chip ' + active.index}</small>`;
+      els.valHead.innerHTML = `${T('Werte für {name}', { name: escapeHtml(who) })}<small>${T('Chip ')}${activeVeh ? escapeHtml(chipName) : active.index}</small>`;
       els.vC.innerHTML = `${fmt(active.energy / 1000, 2)}<small>kWh</small>`;
     }
 
     // Status: Fehler hat Vorrang, sonst der Fahrzeugstatus
-    if (r.hasError) els.state.textContent = 'Fehler';
+    if (r.hasError) els.state.textContent = T('Fehler');
     else els.state.textContent = r.car ? (CAR_LABEL[r.car] || r.car) : '-';
     els.sub.textContent = r.statusKey ? (MODEL_STATUS_LABEL[r.statusKey] || r.statusKey) : '';
-    els.errMsg.textContent = r.hasError ? 'Fehler: ' + (ERR_LABEL[r.errKey] || r.errKey || '') : '';
+    els.errMsg.textContent = r.hasError ? T('Fehler: ') + (ERR_LABEL[r.errKey] || r.errKey || '') : '';
 
     els.vA.innerHTML = (r.charging && r.amp !== null) ? `${fmt(r.amp, 0)}<small>A</small>` : '-';
     els.vW.innerHTML = r.powerKw !== null ? `${fmt(r.powerKw, 2)}<small>kW</small>` : '-';
@@ -948,10 +1103,10 @@ class FroniusCardByLutarym extends HTMLElement {
       const eTxt = typeof e === 'number' ? ` (${fmt(e / 1000, 2)} kWh)` : '';
       els.chipBox.classList.add('active');
       const vName = activeVeh ? ', ' + VEHICLES[activeVeh].name : '';
-      els.chipText.innerHTML = `Chip: <b>${escapeHtml(r.activeCard.name || 'Chip ' + r.activeCard.index)}</b>${eTxt}${escapeHtml(vName)}`;
+      els.chipText.innerHTML = `${T('Chip: ')}<b>${escapeHtml(r.activeCard.name || T('Chip ') + r.activeCard.index)}</b>${eTxt}${escapeHtml(vName)}`;
     } else {
       els.chipBox.classList.remove('active');
-      els.chipText.textContent = r.cardCount ? `Kein Chip aktiv (${r.cardCount} registriert)` : 'Kein Chip aktiv';
+      els.chipText.textContent = r.cardCount ? T('Kein Chip aktiv ({n} registriert)', { n: r.cardCount }) : T('Kein Chip aktiv');
     }
 
     // Ladestrom-Regler
@@ -996,7 +1151,7 @@ class FroniusCardByLutarym extends HTMLElement {
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
-    els.discoverMsg.textContent = this._notice || (c.demo ? 'Demo-Modus: alle Werte sind simuliert.' : (this._discoverMsg || ''));
+    els.discoverMsg.textContent = this._notice || (c.demo ? T('Demo-Modus: alle Werte sind simuliert.') : (this._discoverMsg || ''));
   }
 
   // Aussehen eines Chips: eigenes Foto, gewähltes Foto, Foto am Chipnamen, sonst Symbol.
@@ -1029,9 +1184,9 @@ class FroniusCardByLutarym extends HTMLElement {
     let name = '';
     if (chip) {
       const look = this._chipLook(chip.index);
-      const chipName = chip.name || 'Chip ' + chip.index;
+      const chipName = chip.name || T('Chip ') + chip.index;
       src = look.src;
-      name = look.model ? `${VEHICLES[look.model].name}, Chip ${chipName}` : chipName;
+      name = look.model ? `${VEHICLES[look.model].name}, ${T('Chip ')}${chipName}` : chipName;
     } else if (VEHICLES[c.vehicle]) {
       src = VEHICLES[c.vehicle].src;
       name = VEHICLES[c.vehicle].name;
@@ -1057,13 +1212,13 @@ class FroniusCardByLutarym extends HTMLElement {
     els.carName.textContent = name;
 
     let kind, text, color, fg;
-    if (r.hasError) { kind = 'err'; text = 'Fehler'; color = '#d7262e'; fg = '#fff'; }
-    else if (r.complete) { kind = 'done'; text = 'Ladung abgeschlossen'; color = '#43c77f'; fg = '#fff'; }
-    else if (r.charging && r.statusKey === 'chargingbecausepvsurplus') { kind = 'pvcharge'; text = 'Lädt mit PV-Überschuss'; color = '#f4c94a'; fg = '#161b26'; }
-    else if (r.charging) { kind = 'charge'; text = 'Lädt'; color = '#43c77f'; fg = '#fff'; }
-    else if (r.car === 'waitcar' && r.mode === 'eco') { kind = 'wait'; text = 'Wartet auf PV-Überschuss'; color = '#f4c94a'; fg = '#161b26'; }
-    else if (r.car === 'waitcar') { kind = 'plug'; text = 'Angesteckt, wartet'; color = '#4d9bff'; fg = '#fff'; }
-    else { kind = 'idle'; text = 'Kein Fahrzeug'; color = null; fg = null; }
+    if (r.hasError) { kind = 'err'; text = T('Fehler'); color = '#d7262e'; fg = '#fff'; }
+    else if (r.complete) { kind = 'done'; text = T('Ladung abgeschlossen'); color = '#43c77f'; fg = '#fff'; }
+    else if (r.charging && r.statusKey === 'chargingbecausepvsurplus') { kind = 'pvcharge'; text = T('Lädt mit PV-Überschuss'); color = '#f4c94a'; fg = '#161b26'; }
+    else if (r.charging) { kind = 'charge'; text = T('Lädt'); color = '#43c77f'; fg = '#fff'; }
+    else if (r.car === 'waitcar' && r.mode === 'eco') { kind = 'wait'; text = T('Wartet auf PV-Überschuss'); color = '#f4c94a'; fg = '#161b26'; }
+    else if (r.car === 'waitcar') { kind = 'plug'; text = T('Angesteckt, wartet'); color = '#4d9bff'; fg = '#fff'; }
+    else { kind = 'idle'; text = T('Kein Fahrzeug'); color = null; fg = null; }
 
     els.carImg.classList.toggle('dim', kind === 'idle');
     els.carSym.classList.toggle('dim', kind === 'idle');
@@ -1086,7 +1241,7 @@ class FroniusCardByLutarym extends HTMLElement {
       els.carBadge.title = text;
       els.carBadge.innerHTML = `
         <span class="hud-icon"><svg viewBox="-10 -10 20 20" aria-hidden="true">${GLYPH[kind] || ''}</svg></span>
-        <span class="hud-title" lang="de">${escapeHtml(text)}</span>`;
+        <span class="hud-title" lang="${uiLang()}">${escapeHtml(text)}</span>`;
     }
   }
 
@@ -1163,7 +1318,7 @@ if (!window.customCards.some((c) => c.type === CARD_TAG)) {
   window.customCards.push({
     type: CARD_TAG,
     name: 'Fronius Card by Lutarym',
-    description: 'Wallbox-Grafik des Fronius Wattpilot mit animiertem LED-Ring. Zusatzinformationen sind im Editor zuschaltbar.',
+    get description() { return T('Wallbox-Grafik des Fronius Wattpilot mit animiertem LED-Ring. Zusatzinformationen sind im Editor zuschaltbar.'); },
     preview: false,
   });
 }
