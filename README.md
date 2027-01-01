@@ -1,4 +1,4 @@
-# Fronius-Card-by-Lutarym
+# Fronius Card by Lutarym
 
 ![Fronius Wattpilot Karte](docs/b91c9479-f1f4-498b-8d70-f5df855d02ab.png)
 

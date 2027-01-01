@@ -1,5 +1,5 @@
 /*
- * Fronius-Card-by-Lutarym
+ * Fronius Card by Lutarym
  * Lovelace-Karte für den Fronius Wattpilot (Integration: fronius_wattpilot_lutarym)
  * Version: 1.5.0
  * Lizenz: MIT
@@ -386,7 +386,7 @@ class FroniusCardByLutarym extends HTMLElement {
         return FIELD_LABEL[field.name];
       },
       computeHelper: (field) => {
-        if (field.name === 'name') return 'Fronius-Card-by-Lutarym v' + CARD_VERSION;
+        if (field.name === 'name') return 'Fronius Card by Lutarym v' + CARD_VERSION;
         const m = /^chip_(\d+)(_image)?$/.exec(field.name || '');
         if (m && m[2]) return 'Optional, z. B. /local/autos/zoe.png. Hat Vorrang vor der Auswahl „Bild“.';
         if (m) {
@@ -796,7 +796,7 @@ class FroniusCardByLutarym extends HTMLElement {
       if (!this._hass) return;
       if (!id) {
         const msg = 'Lademodus-Entität nicht gefunden. Im Editor unter "Entitäten manuell angeben" den Lademodus eintragen.';
-        console.warn('[Fronius-Card-by-Lutarym] ' + msg);
+        console.warn('[Fronius Card by Lutarym] ' + msg);
         this._setNotice(msg);
         return;
       }
@@ -1162,7 +1162,7 @@ window.customCards = window.customCards || [];
 if (!window.customCards.some((c) => c.type === CARD_TAG)) {
   window.customCards.push({
     type: CARD_TAG,
-    name: 'Fronius-Card-by-Lutarym',
+    name: 'Fronius Card by Lutarym',
     description: 'Wallbox-Grafik des Fronius Wattpilot mit animiertem LED-Ring. Zusatzinformationen sind im Editor zuschaltbar.',
     preview: false,
   });
