@@ -6,7 +6,7 @@
 
 Lovelace card for the Fronius Wattpilot. It shows the housing with an animated LED ring. Additional information such as status, values, RFID chip and controls can be switched on in the editor.
 
-**Version: 1.5.0** (shown in the editor below the “Name” field)
+**Version: 1.6.0** (shown in the editor below the “Name” field)
 
 The interface is available in German, English, French and Japanese and follows the language set in Home Assistant.
 

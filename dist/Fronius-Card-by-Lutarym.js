@@ -1,7 +1,7 @@
 /*
  * Fronius Card by Lutarym
  * Lovelace-Karte für den Fronius Wattpilot (Integration: fronius_wattpilot_lutarym)
- * Version: 1.5.0
+ * Version: 1.6.0
  * Lizenz: MIT
  */
 // ---------- Sprachen ----------
@@ -155,7 +155,7 @@ function T(text, vars) {
   return out;
 }
 
-const CARD_VERSION = '1.5.0';
+const CARD_VERSION = '1.6.0';
 const CARD_TAG = 'fronius-card-by-lutarym';
 const INTEGRATION_DOMAIN = 'fronius_wattpilot_lutarym';
 

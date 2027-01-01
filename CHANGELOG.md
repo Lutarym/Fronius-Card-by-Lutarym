@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+- Neu: Karte, Editor und README auf Deutsch, Englisch, Französisch und Japanisch. Die Sprache richtet sich nach Home Assistant.
+
 ## 1.5.0
 
 - Neu: Jeder RFID-Chip aus der Integration ist automatisch ein Fahrzeug, mit dem Chipnamen als Namen. Der aktive Chip wird ohne Einrichtung erkannt und angezeigt.

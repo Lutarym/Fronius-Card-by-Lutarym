@@ -6,7 +6,7 @@
 
 Lovelace-Karte für den Fronius Wattpilot. Sie zeigt das Gehäuse mit animiertem LED-Ring. Zusatzinformationen wie Status, Werte, RFID-Chip und Regler sind im Editor zuschaltbar.
 
-**Version: 1.5.0** (steht im Editor unter dem Feld „Name“)
+**Version: 1.6.0** (steht im Editor unter dem Feld „Name“)
 
 Die Oberfläche gibt es auf Deutsch, Englisch, Französisch und Japanisch. Sie richtet sich nach der in Home Assistant eingestellten Sprache.
 
